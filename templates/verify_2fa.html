@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Verify 2FA — Secure Login System{% endblock %}
+{% block content %}
+  <h1>Two-Factor Authentication</h1>
+  <p class="hint">Enter the 6-digit code from your authenticator app.</p>
+  <form method="POST" action="{{ url_for('verify_2fa') }}" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="totp_code">Authentication code</label>
+    <input type="text" id="totp_code" name="totp_code" inputmode="numeric" pattern="[0-9]{6}"
+           maxlength="6" placeholder="123456" required autofocus>
+
+    <button type="submit">Verify</button>
+  </form>
+  <p class="switch-link"><a href="{{ url_for('logout') }}">Cancel and log out</a></p>
+{% endblock %}

@@ -1,0 +1,8 @@
+Flask>=3.0
+
+# Optional, if you have internet access and want to swap in industry-standard
+# libraries instead of the stdlib-based implementations used in this project:
+#   bcrypt>=4.0          # for bcrypt password hashing (see security.py)
+#   argon2-cffi>=23.0    # for Argon2 password hashing (alternative to bcrypt)
+#   pyotp>=2.9           # for TOTP 2FA (this project implements RFC 6238 from scratch instead)
+#   qrcode[pil]>=7.4     # to render the 2FA setup key as a scannable QR image

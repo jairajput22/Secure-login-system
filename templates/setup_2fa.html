@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Set up 2FA — Secure Login System{% endblock %}
+{% block content %}
+  <h1>Set up Two-Factor Authentication</h1>
+  <p class="hint">
+    Scan the setup key below into an authenticator app such as Google Authenticator,
+    Authy, or Microsoft Authenticator (choose "Enter a setup key" / "manual entry"),
+    then enter the 6-digit code it generates to confirm.
+  </p>
+
+  <div class="secret-box">
+    <div class="secret-label">Account name</div>
+    <div class="secret-value">{{ user.username }}</div>
+    <div class="secret-label">Setup key (manual entry)</div>
+    <div class="secret-value mono">{{ secret }}</div>
+  </div>
+
+  <details class="uri-details">
+    <summary>Advanced: otpauth URI</summary>
+    <code class="mono small">{{ otpauth_uri }}</code>
+  </details>
+
+  <form method="POST" action="{{ url_for('setup_2fa') }}" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="totp_code">Enter the 6-digit code to confirm</label>
+    <input type="text" id="totp_code" name="totp_code" inputmode="numeric" pattern="[0-9]{6}"
+           maxlength="6" placeholder="123456" required autofocus>
+    <button type="submit">Enable 2FA</button>
+  </form>
+  <p class="switch-link"><a href="{{ url_for('dashboard') }}">Cancel</a></p>
+{% endblock %}

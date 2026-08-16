@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Register — Secure Login System{% endblock %}
+{% block content %}
+  <h1>Create an account</h1>
+  <form method="POST" action="{{ url_for('register') }}" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" placeholder="3-20 characters" required autofocus>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="At least 8 characters" required>
+    <p class="hint">Must include an uppercase letter, lowercase letter, digit, and special character.</p>
+
+    <label for="confirm_password">Confirm password</label>
+    <input type="password" id="confirm_password" name="confirm_password" required>
+
+    <button type="submit">Create account</button>
+  </form>
+  <p class="switch-link">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}

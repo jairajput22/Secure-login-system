@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Secure Login System{% endblock %}
+{% block content %}
+  <h1>Welcome, {{ user.username }} 👋</h1>
+  <p class="hint">You are securely logged in.</p>
+
+  <div class="info-box">
+    <div><strong>Email:</strong> {{ user.email }}</div>
+    <div><strong>Account created:</strong> {{ user.created_at }}</div>
+    <div><strong>Two-Factor Authentication:</strong>
+      {% if user.totp_enabled %}
+        <span class="badge badge-on">Enabled</span>
+      {% else %}
+        <span class="badge badge-off">Disabled</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if user.totp_enabled %}
+    <form method="POST" action="{{ url_for('disable_2fa') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn-secondary">Disable 2FA</button>
+    </form>
+  {% else %}
+    <a href="{{ url_for('setup_2fa') }}" class="btn-link">Enable Two-Factor Authentication</a>
+  {% endif %}
+
+  <a href="{{ url_for('logout') }}" class="btn-link logout">Log out</a>
+{% endblock %}
